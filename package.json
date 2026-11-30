@@ -6,7 +6,11 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "npm run test:guardrails && npm run test:unit",
+    "test:guardrails": "tsx scripts/test-chat-guardrails.mts",
+    "test:unit": "tsx --test tests/*.test.mts",
+    "test:smoke": "node tests/smoke.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",
@@ -32,6 +36,7 @@
     "autoprefixer": "^10.4.16",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.4.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.3.3"
   },
   "overrides": {
