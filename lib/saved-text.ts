@@ -6,6 +6,7 @@
 //     health-related?" If that check is down or slow, the text is saved, so a real health entry is never lost.
 // Refused text gets one flat line: "I can't save that here." (sensitive numbers get the "don't share" line).
 import { screen, type Flag } from './chat-guardrails';
+import { recordReview } from './review-log';
 
 const CANT_SAVE = "I can't save that here.";
 
@@ -34,6 +35,7 @@ export async function checkTexts(texts: string[], where: string): Promise<SavedC
     const s = screenSaved(t);
     if (!s.ok) {
       console.warn(`[saved-text] refused at ${where}: ${screen(t)?.flag ?? 'refused'}`);
+      await recordReview(where, screen(t)?.flag ?? 'refused');
       return s;
     }
   }
@@ -42,9 +44,13 @@ export async function checkTexts(texts: string[], where: string): Promise<SavedC
   const verdict = await purposeCheck(long.join('\n---\n'));
   if (verdict === 'off') {
     console.warn(`[saved-text] refused at ${where}: off-purpose`);
+    await recordReview(where, 'off-purpose');
     return { ok: false, error: CANT_SAVE };
   }
-  if (verdict === 'unchecked') console.warn(`[saved-text] saved unchecked at ${where}`);
+  if (verdict === 'unchecked') {
+    console.warn(`[saved-text] saved unchecked at ${where}`);
+    await recordReview(where, 'saved-unchecked');
+  }
   return { ok: true };
 }
 

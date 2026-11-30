@@ -1,0 +1,26 @@
+# Weekly guardrail review data for the Health chat: prints the last 7 days of COUNTS (messages answered,
+# refusals by guardrail rule, refused saved fields) to this private repo's run log. No message text or
+# health details. The Guardrail Agent reads it each week to spot rules that fire too often or never.
+# Read-only: changes nothing in the app.
+name: Chat review data
+on:
+  schedule:
+    - cron: "10 22 * * 0"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the last 7 days
+        env:
+          URL: ${{ secrets.APP_URL }}
+          TOKEN: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$TOKEN" ]; then echo "Secrets not set; skipping."; exit 0; fi
+          echo "CHAT_REVIEW_START"
+          curl -sS -m 60 -H "Authorization: Bearer $TOKEN" "$URL/api/ops/chat-review?days=7" || echo "review call failed"
+          echo
+          echo "CHAT_REVIEW_END"

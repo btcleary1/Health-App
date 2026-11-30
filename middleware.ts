@@ -16,6 +16,7 @@ const PUBLIC_PATHS = [
   '/terms',
   '/api/auth/google',
   '/api/auth/legacy-salt',
+  '/api/ops/chat-review', // checks its own CRON_SECRET token
 ];
 
 // Until someone agrees to the current Terms and gives health data consent, only these work.
