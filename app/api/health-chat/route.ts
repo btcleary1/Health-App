@@ -13,6 +13,7 @@ import { redactPiiFromText, validateDoctorName } from '@/lib/pii-validator';
 import { removeEntries, type Kind, type LoggedItem } from '@/lib/health-chat-entries';
 import { GUARDRAIL_RULES, noApology, screen, scrubReply, type Flag } from '@/lib/chat-guardrails';
 import { screenSaved } from '@/lib/saved-text';
+import { recordReview } from '@/lib/review-log';
 
 // Anything the chat saves gets the same check as text typed into the app's forms.
 const refusedSave = (...vals: unknown[]) => vals.flat().map(screenSaved).find((r) => !r.ok) as { ok: false; error: string } | undefined;
@@ -76,6 +77,7 @@ export async function POST(req: NextRequest) {
   const blocked = screen(last.content);
   if (blocked) {
     await countFlag(blocked.flag);
+    await recordReview('chat', blocked.flag);
     return NextResponse.json({ reply: blocked.reply, actions: [], flagged: blocked.flag });
   }
 
@@ -94,6 +96,7 @@ export async function POST(req: NextRequest) {
       ageGroup: patient?.ageGroup || persons.find((p) => p.id === personId)?.ageGroup || '',
       concern: patient?.primaryConcern || '',
     });
+    await recordReview('chat');
     return NextResponse.json(out);
   } catch (e) {
     console.error('Health chat error:', e);
