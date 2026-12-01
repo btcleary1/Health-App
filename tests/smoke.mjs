@@ -42,7 +42,8 @@ for (const p of priv) {
   for (const m of ["GET", "POST"]) {
     const r = await get(p, m);
     const toLogin = [302, 307, 308].includes(r.status) && (r.headers.get("location") || "").includes("/login");
-    check(r.status === 401 || r.status === 403 || toLogin, `${m} ${p} refuses without login (${r.status})`);
+    // 405 = the route has no handler for this method, so nothing is served: also a refusal.
+    check(r.status === 401 || r.status === 403 || r.status === 405 || toLogin, `${m} ${p} refuses without login (${r.status})`);
   }
 }
 
