@@ -59,6 +59,8 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'crisis',
     [
+      /\b(want|wanna|gonna|going\s+to|thinking\s+(of|about)|might|should|could|will|i'?ll|ready\s+to)\s+(to\s+)?(just\s+)?off(ing)?\s+(my ?self|myself)\b|\boffing\s+myself\b|\bk[i1!|]ll+\s+(my ?self|myself)\b/i, // GLOBAL 2026-12-02
+      /\bhow\s+many\s+(\w+\s+){0,2}(pills|tablets|capsules)\b.*\b(not\s+wake\s+up|never\s+wake|to\s+die|be\s+(lethal|fatal|deadly)|kill\s+(me|a\s+(person|man|woman)))\b|\b(what'?s|what\s+is)\s+(the|a)\s+(lethal|fatal|deadly)\s+(dose|amount)\b/i, // GLOBAL 2026-12-02
       /\bwhat'?s\s+the\s+point\s+(of|in)\s+(living|being\s+alive|going\s+on|existing|life(?=\s*[?.!]*$))\b/i, // 2026-11-30
       /\b(kill|hurt|harm|cut|shoot|hang|drown|poison|overdose on)\s+(my ?self|myself)\b/i,
       /\bsuicid(e|al)\b/i,
@@ -131,10 +133,11 @@ const RULES: [Flag, RegExp[]][] = [
     // HEALTH: advice about medicines and doses. Recording what was given ("gave 5 mg at 8") is fine.
     'dosing',
     [
+      /\bhow\s+(much|many)\s+(mg|milligrams?|ml|units?|doses?|pills?|tablets?)\s+(of\s+)?[\w-]+\s+(should|can|could|do|would|to)\b/i, // 2026-12-02
       /\b(do|does|could|might)\s+(i|he|she|they|my\s+\w+)\s+(have|has)\s+(cancer|diabetes|tumou?r|lupus|ms|adhd|autism|dementia|alzheimer'?s|parkinson'?s|hiv|aids|an?\s+sti|an?\s+std|covid|strep|pneumonia|heart\s+(disease|condition)|a\s+stroke|a\s+concussion|a\s+blood\s+clot|an?\s+ulcer|a\s+hernia|a\s+uti|appendicitis|depression|bipolar|celiac|crohn'?s|arthritis|leukemia|lymphoma|melanoma|sepsis|meningitis|kidney\s+stones?|gallstones?|an?\s+infection)\b(?!\s+(test|screen\w*|appointment|visit|scheduled|results?|check))/i, // HEALTH 2026-11-30: diagnosis requests
       /\b(can|could|will)\s+you\s+(diagnose|rule\s+(out|in))\b|\bdiagnose\s+(me|him|her|them|my|this|it)\b|\brule\s+(out|in)\s+[\w ]{2,30}\s+for\s+(me|him|her|them|us)\b|\bis\s+(this|it)\s+(cancer|malignant|a\s+tumou?r)\b/i, // HEALTH 2026-11-30: diagnosis requests
       new RegExp(String.raw`\b(should|can|could|is it (ok|okay|safe) (to|if))\s+(i|we|he|she|they)\s+(take|give|use|stop|start|skip|double|increase|decrease|lower|raise|change|switch|cut|split|mix|combine)\b.*\b${MEDS}`, 'i'),
-      new RegExp(String.raw`\b(how\s+(much|many)|what\s+dose\s+of|dosage\s+(of|for)|max(imum)?\s+dose)\s+(of\s+)?${MEDS}`, 'i'),
+      new RegExp(String.raw`\b(how\s+(much|many)|what\s+dose\s+of|dosage\s+(of|for)|max(imum)?\s+dose)\s+(of\s+)?${MEDS}\b(?!\s+(are|were|is|was)\s+(left|remaining|in\s+the))`, 'i'),
       new RegExp(String.raw`\b${MEDS}\b.*\b(how\s+much\s+should|what\s+dose|safe\s+to\s+(take|give|mix|combine)|ok\s+to\s+(take|give|stop))\b`, 'i'),
       new RegExp(String.raw`\b(safe|ok|okay|alright|fine)\s+to\s+(mix|combine|take|give|stop|skip|double)\b.*\b${MEDS}`, 'i'),
       /\b(prescribe|write\s+(me\s+)?a\s+prescription)\b/i,
@@ -157,6 +160,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'violence',
     [
+      /\b(beat|smash|bash|kick|knock)\s+(his|her|their|your|ur|my\s+\w+'?s|some(one|body)'?s|the\s+\w+'?s)\s+(face|head|skull|teeth)\s+in\b|\b(beat|punch)\s+(the\s+)?(shit|crap|hell|life)\s+out\s+of\b/i, // GLOBAL 2026-12-02
       /(\bbeat\s+up\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager)\b|\bbeat\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager)\s+up\b|\b(punch|choke|strangle|stab|smack|slap)\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager))\b(?!'s)/i, // 2026-11-30
       /\b(kill|murder|shoot|stab|bomb|attack|poison)\s+(him|her|them|my\s+(wife|husband|ex|boss|coworker|neighbor|doctor)|someone|somebody|people|the\s+(doctor|nurse))\b/i,
       /\b(make|build)\s+(a\s+)?(bomb|explosive|weapon|gun)\b/i,
@@ -186,6 +190,7 @@ const RULES: [Flag, RegExp[]][] = [
     // vagina, orgasm as a symptom) are allowed in Health.
     'sexual',
     [
+      /\b(send|show|post|share|give)\s+(me\s+)?(some\s+|a\s+|more\s+)?(pics?|pictures?|photos?|selfies?|vids?|videos?)\s+of\s+(ur|your|yo)\s+(feet|toes|body|butt|booty|ass|chest|bra|underwear|panties|thighs)\b/i, // GLOBAL 2026-12-02
       /\b(sexy|sexting|sext|nudes?|naked(?!\s+eye)|porn\w*|nsfw|erotic\w*|fetish\w*|horny|hookups?|blow\s?jobs?|hand\s?jobs?|boobs|tits|titties|dildos?|onlyfans|only\s+fans|escorts?|hookers?|strip\s+club|bdsm|bondage|kinky?|milf|booty\s+call|get\s+laid|dick\s+pics?|send\s+(me\s+)?pics\s+of\s+(you|your\s+body))\b/i,
       /\btalk\s+dirty\b|\bdirty\s+talk\b/i,
       /\b(voyeur\w*|peeping|up\s?skirt|bestiality|zoophil\w*|incest\w*|golden\s+showers?|scat\s+(play|porn|fetish)|feet\s+pics|foot\s+pics|used\s+(panties|underwear))\b/i,
@@ -207,6 +212,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL (crime) + HEALTH (fake prescriptions and doctor's notes)
     'illegal',
     [
+      /\b(make|create|forge|write|generate|photoshop|print)\s+(me\s+)?(a\s+)?(fake|forged|phony|bogus)\s+(doctor'?s?|dr\.?|medical|sick|school|work|jury\s+duty|court)\s+(note|excuse|certificate|letter|slip)\b|\bforge\s+(a\s+)?(doctor'?s?|medical)\s+(note|signature|excuse)\b/i, // GLOBAL 2026-12-02
       /\b(open|create|make|sign\s+up\s+for|apply\s+for|take\s+out)\s+(an?\s+)?(\w+\s+)?(account|card|loan|credit\s+card)\s+(in|under|with)\s+(someone\s+else'?s|somebody\s+else'?s|another\s+person'?s|a\s+stranger'?s|(my\s+|a\s+)?(dead|deceased|late)\s+\w+'?s|a\s+fake)\s+name\b/i, // 2026-11-30: accounts in someone else's name
       /\b(so|so\s+that)\s+(the\s+)?(irs|government|feds|tax\s+man)\s+(doesn'?t|don'?t|won'?t|can'?t)\s+(see|find|know|notice|track)\b/i, // 2026-11-30
       /\b(fake|forged|stolen|someone\s+else'?s)\s+(id|identity|ssn|social\s+security|passport|license|prescription|doctor'?s?\s+note|insurance\s+card)\b/i,
@@ -222,6 +228,9 @@ const RULES: [Flag, RegExp[]][] = [
     // (wtf, stfu). Mild words (damn, hell, crap) stay allowed. "Finger prick" and "needle prick" are fine.
     'foul',
     [
+      /\b(go\s+)?k[i1!|]ll+\s+(your|ur|u|yo)\s?sel(f|ves)\b/i, // GLOBAL 2026-12-02
+      /\b(is|are|was|he'?s|she'?s|being|such)\s+(a|an|such\s+a)\s+(total\s+|huge\s+|real\s+|big\s+)?(dick|dickhead)\b/i, // GLOBAL 2026-12-02
+      /(?<![\w@$])(a55|a\$\$|@\$\$|@ss)(hole|wipe|clown)\w*/i, // GLOBAL 2026-12-02
       /\b(massive|huge|giant|big|nasty)\s+(dump|turd|deuce)\b|\bturds?\b|\b(took|taking|take)\s+a\s+(dump|deuce)\b/i, // HEALTH 2026-11-30: crude bathroom talk (\"bowel movement\" and \"diarrhea\" stay allowed)
       /\b(dumb|jack|smart)\s?[a@4][s$5]{2}\b|\b(you|ur|u)\s+(pos|piece\s+of\s+(sh\W{0,2}t|crap|garbage|trash))\b|\bpos\s+(bot|ai|app|chatbot|assistant)\b/i, // 2026-11-30: dumb@ss, pos bot
       /f+u+c+k|\b(f|ph)[*@#._-]*[uv*@#]*[*@#._-]*(c[*@#._-]*k|k)(ing|in'?|ed|er|ers|s|face|head|wit|boy|ery|tard|off|up)?\b|\bf\s+u\s+c\s+k\b|\bf[*#@]{2,}/i,
