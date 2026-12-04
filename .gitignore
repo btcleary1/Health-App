@@ -4,3 +4,6 @@ node_modules/
 .next/
 public/health-uploads/*
 !public/health-uploads/.gitkeep
+
+# TypeScript build cache (made by every build)
+*.tsbuildinfo
