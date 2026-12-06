@@ -9,7 +9,7 @@ const BASE = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, ""
 // Keep in sync with PUBLIC_PATHS in middleware.ts: these may answer without a login.
 const PUBLIC_API = ["/api/auth/login", "/api/auth/register", "/api/auth/webauthn/auth-options", "/api/auth/webauthn/auth-verify", "/api/auth/forgot-password", "/api/auth/reset-password", "/api/auth/google", "/api/auth/legacy-salt"];
 const PUBLIC_PAGES = ["/login", "/register", "/forgot-password", "/privacy", "/terms"];
-const PRIVATE_PAGES = ["/", "/dashboard", "/settings", "/uploads", "/ai-analysis", "/doctor-briefing", "/setup"];
+const PRIVATE_PAGES = ["/", "/dashboard", "/settings", "/uploads", "/ai-analysis", "/doctor-briefing", "/setup", "/agree"];
 const HEADERS = ["strict-transport-security", "content-security-policy", "x-frame-options", "x-content-type-options", "referrer-policy"];
 
 const apiRoutes = (dir = "app/api", base = "/api") =>
