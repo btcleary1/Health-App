@@ -27,7 +27,7 @@ export async function sendWelcomeEmail(toAddress: string, name: string): Promise
         <tr><td align="center" style="padding-bottom:32px;">
           <table cellpadding="0" cellspacing="0">
             <tr><td align="center" style="background:linear-gradient(135deg,#3B82F6,#6366F1);border-radius:20px;width:64px;height:64px;padding:0;">
-              <img src="https://em-content.zobj.net/source/apple/354/heart-with-pulse_1f493.png" width="36" height="36" alt="❤️" style="display:block;margin:14px auto;" />
+              <span style="display:block;font-size:30px;line-height:64px;color:#ffffff;">&#10084;</span>
             </td></tr>
           </table>
           <h1 style="margin:20px 0 4px;font-size:24px;font-weight:700;color:#0F172A;letter-spacing:-0.5px;">Cleary Health</h1>

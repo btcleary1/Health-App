@@ -1,6 +1,6 @@
 import { Activity } from 'lucide-react';
 import Link from 'next/link';
-import { LEGAL_NAME, PRIVACY_UPDATED } from '@/lib/legal';
+import { CONTACT_EMAIL, LEGAL_NAME, PRIVACY_UPDATED } from '@/lib/legal';
 
 export const metadata = { title: 'Privacy Policy' };
 
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
                 <li><strong>Cloudflare, Inc.</strong> stores your account, health records and uploaded files (Cloudflare R2), and runs the human check on the sign-in, sign-up and password reset pages (Turnstile).</li>
                 <li><strong>Resend</strong> sends account emails, using your name and email address.</li>
                 <li><strong>Google</strong> signs you in if you choose &quot;Sign in with Google&quot;, and shares your name and email address with us.</li>
-                <li><strong>Anthropic, PBC</strong> (Claude AI) runs the AI analysis and the follow-up chat.</li>
+                <li><strong>Anthropic, PBC</strong> (Claude AI) runs the AI analysis and the follow-up chat, and checks longer text you save.</li>
               </ul>
               <p className="font-semibold text-gray-900 mb-2">AI Analysis: what is sent</p>
               <p>When you run an AI analysis, or send a message in the chat, the following information about the person you are viewing may be sent to Anthropic through its API:</p>
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
                 <li>Care team information</li>
                 <li>Uploaded files you include in the analysis, their latest saved AI analysis, and your chat messages</li>
               </ul>
-              <p>Anthropic processes this data to generate responses. You choose each time whether to run an analysis or send a chat message. Review Anthropic&apos;s privacy policy at <span className="text-blue-600">anthropic.com/privacy</span>.</p>
+              <p>Anthropic processes this data to generate responses. You choose each time whether to run an analysis or send a chat message. One thing happens on its own: when you save a longer note (five words or more) in your records, events, visits, profile or an upload, that text is sent to Anthropic for a quick automatic check that it is about health. Review Anthropic&apos;s privacy policy at <span className="text-blue-600">anthropic.com/privacy</span>.</p>
             </section>
 
             <section>
@@ -130,20 +130,12 @@ export default function PrivacyPage() {
 
             <section>
               <h2 id="consumer-health-data" className="text-lg font-bold text-gray-900 mb-2">11. Consumer Health Data Notice</h2>
-              <p>Some states (for example Washington, Nevada and Connecticut) give you extra rights over &quot;consumer health data.&quot; In plain terms:</p>
-              <ul className="list-disc pl-5 space-y-1">
-                <li><strong>What we collect:</strong> the health events, symptoms, conditions, medications, measurements, notes and medical files you or your family members choose to enter or upload, and the AI summaries made from them.</li>
-                <li><strong>Where it comes from:</strong> only from you. We don&apos;t buy health data or get it from other companies.</li>
-                <li><strong>Why:</strong> only to store and show it to you, prepare doctor briefings and AI research summaries you ask for, and keep your account secure.</li>
-                <li><strong>Who gets it:</strong> only the service providers listed in section 4, which process it for us. <strong>We never sell your health data</strong> and never use it for advertising.</li>
-                <li><strong>Your consent:</strong> we ask for your explicit consent, with its own checkbox, before you can enter health data (when you sign up, or on the agreement screen), and AI processing happens only when you run an analysis or send a chat message. You can withdraw consent at any time by deleting your data or your account.</li>
-                <li><strong>Your rights:</strong> you can see, export or delete your health data, and withdraw consent. Use Settings or ask the administrator and we&apos;ll act within 45 days.</li>
-              </ul>
+              <p>Some states (for example Washington, Nevada and Connecticut) give you extra rights over &quot;consumer health data.&quot; What we collect, why, who gets it and how to delete it is on its own page: <Link href="/consumer-health-data" className="underline">Consumer Health Data Privacy Policy</Link>.</p>
             </section>
 
             <section>
               <h2 className="text-lg font-bold text-gray-900 mb-2">12. Contact</h2>
-              <p>For privacy-related questions or data deletion requests, contact the application administrator ({LEGAL_NAME}) directly.</p>
+              <p>For privacy-related questions or data deletion requests, contact the application administrator ({LEGAL_NAME}){CONTACT_EMAIL ? <> at <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a></> : ' directly'}.</p>
             </section>
           </div>
         </div>

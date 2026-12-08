@@ -14,6 +14,7 @@ const PUBLIC_PATHS = [
   '/forgot-password',
   '/privacy',
   '/terms',
+  '/consumer-health-data',
   '/api/auth/google',
   '/api/auth/legacy-salt',
   '/api/ops/chat-review', // checks its own CRON_SECRET token

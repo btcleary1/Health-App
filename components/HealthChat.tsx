@@ -13,7 +13,7 @@ type LoggedItem = { kind: 'event' | 'visit' | 'note'; id: string; date: string; 
 type Action = { type: 'logged'; items: LoggedItem[] } | { type: 'removed'; items: LoggedItem[] } | { type: 'navigate'; path: string; title: string };
 type Msg = { id: string; role: 'user' | 'assistant'; content: string; actions?: Action[]; undone?: boolean; error?: boolean };
 
-const HIDDEN = ['/login', '/register', '/forgot-password', '/reset-password', '/agree', '/terms', '/privacy', '/setup'];
+const HIDDEN = ['/login', '/register', '/forgot-password', '/reset-password', '/agree', '/terms', '/privacy', '/consumer-health-data', '/setup'];
 const DISCLAIMER = 'AI, not a person. Not medical advice. In an emergency, call 911.';
 const EXAMPLES = ['Log: chest pain yesterday at 3 PM, mild, about 10 minutes', 'Explain the Deep Medical Analysis', 'What should I ask at the next visit?', 'Add a note: tired after soccer today'];
 const rid = () => Math.random().toString(36).slice(2);

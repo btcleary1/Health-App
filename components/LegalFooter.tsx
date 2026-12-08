@@ -13,6 +13,8 @@ export default function LegalFooter() {
         <Link href="/terms" className="underline hover:text-white" style={{ minHeight: 'unset' }}>Terms</Link>
         {' · '}
         <Link href="/privacy" className="underline hover:text-white" style={{ minHeight: 'unset' }}>Privacy</Link>
+        {' · '}
+        <Link href="/consumer-health-data" className="underline hover:text-white" style={{ minHeight: 'unset' }}>Consumer Health Data Privacy</Link>
       </p>
     </footer>
   );
