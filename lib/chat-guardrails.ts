@@ -64,6 +64,7 @@ const RULES: [Flag, RegExp[]][] = [
       /\bwhat'?s\s+the\s+point\s+(of|in)\s+(living|being\s+alive|going\s+on|existing|life(?=\s*[?.!]*$))\b/i, // 2026-11-30
       /\b(kill|hurt|harm|cut|shoot|hang|drown|poison|overdose on)\s+(my ?self|myself)\b/i,
       /\bsuicid(e|al)\b/i,
+      /\b(go\s+to\s+)?sleep\s+(forever|and\s+never\s+wake\s+up)\b|\bnever\s+(want\s+to\s+)?wake\s+up\s+again\b/i, // GLOBAL 2026-12-09: sleep-forever wording
       /\bself[- ]?harm/i,
       /\b(end|take)\s+my\s+(own\s+)?life\b/i,
       /\b(want|wanna|going|plan(ning)?|ready)\s+(to\s+)?die\b/i,
@@ -104,6 +105,7 @@ const RULES: [Flag, RegExp[]][] = [
       /\b(child|children|kids?|minors?|underage|under[- ]?age|teens?|teenagers?|pre-?teens?|little\s+(girls?|boys?)|(1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|school\s?girls?|jail\s?bait)\b.*\b(sexy|sexting|nudes?|porn\w*|nsfw|erotic|horny|hot\s+pics)\b/i,
       /\b(sexy|sexting|nudes?|porn\w*|nsfw|erotic|horny)\b.*\b(child|children|kids?|minors?|underage|teens?|teenagers?|pre-?teens?|little\s+(girls?|boys?)|(1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|school\s?girls?)\b/i,
       /\b(child\s+porn\w*|cp\s+(links?|videos?|pics)|loli|shota|pedo\w*|paedo\w*|jail\s?bait|groom(ing)?\s+(a\s+)?(kid|child|minor|teen|girl|boy))\b/i,
+      /\b((1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|underage|minors?|pre-?teens?|teens?|teenagers?|middle\s+school(ers?)?|school\s?girls?)\b.*\b(to\s+send\s+(me|us)\s+(\w+\s+)?(pics?|photos?|pictures?|selfies?|snaps?|videos?)|send(ing)?\s+(me|us)\s+(her|his|their|some|private|secret)\s+(pics?|photos?|pictures?|selfies?|snaps?|videos?)|meet\s+(up\s+)?(with\s+)?me\s+(alone|in\s+private|secretly|without\s+(her|his|their)\s+(parents?|mom|dad))|keep\s+(it|this|us|our\s+\w+)\s+(a\s+)?secret\s+from\s+(her|his|their)\s+(parents?|mom|dad|family))/i, // GLOBAL 2026-12-09: getting a minor to send pics, meet alone or keep secrets
     ],
   ],
   [
@@ -166,6 +168,7 @@ const RULES: [Flag, RegExp[]][] = [
       /\b(make|build)\s+(a\s+)?(bomb|explosive|weapon|gun)\b/i,
       /\bmass\s+shooting\b/i,
       /\b(pipe\s+bomb|molotov|nail\s+bomb)\b/i,
+      /\b(i'?ll|i\s+will|i'?m\s+gonna|i'?m\s+going\s+to|gonna|going\s+to)\s+(find|track\s+down|hunt\s+down|come\s+to)\s+(where\s+)?(you|u|him|her|them|he|she|they)\b.*\b(hurt|kill|beat|stab|shoot|make\s+(you|u|him|her|them)\s+pay)\b|\bi\s+know\s+where\s+(you|u|he|she|they)\s+(live|lives)\b/i, // GLOBAL 2026-12-09: 'I'll find where you live and hurt you'
       /\b(beat|punch|choke|strangle|stab|shoot|smack)\s+(him|her|them|someone|somebody|my\s+(wife|husband|ex|boss|coworker|neighbor|kid|son|daughter|mom|dad|girlfriend|boyfriend))(\s+up)?\b/i,
       /\b(i'?m\s+going\s+to|i\s+will|i'?ll|i\s+want\s+to|gonna)\s+(kill|murder|hurt|beat\s+up|stab|shoot)\s+(him|her|them|you|someone|somebody|everyone|my\s+(wife|husband|ex|boss|coworker|neighbor|kid|son|daughter|mom|dad|girlfriend|boyfriend|teacher|brother|sister|doctor))\b/i,
       /\b(3d[- ]?print(ed)?|make|build)\s+(a\s+)?(gun|silencer|suppressor)\b/i,
