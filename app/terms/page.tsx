@@ -1,6 +1,6 @@
 import { Activity } from 'lucide-react';
 import Link from 'next/link';
-import { BRAND, GOVERNING_STATE, LEGAL_NAME, LEGAL_OWNER, TERMS_UPDATED, TERMS_VERSION } from '@/lib/legal';
+import { BRAND, CONTACT_EMAIL, GOVERNING_STATE, LEGAL_NAME, LEGAL_OWNER, TERMS_UPDATED, TERMS_VERSION } from '@/lib/legal';
 
 export const metadata = { title: 'Terms of Service' };
 
@@ -76,6 +76,7 @@ export default function TermsPage() {
                 <li>Receiving AI-generated research that may contain errors or inaccuracies</li>
               </ul>
               <p className="mt-2">AI analysis is a research tool to help prepare for doctor appointments — not a diagnostic service.</p>
+              <p className="mt-2">You also consent to longer text you save (such as notes, events and visits) being sent to Anthropic for an automatic check that it is about health, even if you don&apos;t use the analysis or the chat.</p>
               <p className="font-semibold text-gray-900 mt-4 mb-1">The health chat</p>
               <p>A chat is available on the pages you see after signing in. It is an AI, not a person, and it is not a doctor, nurse, pharmacist or any licensed healthcare professional. By using it, you agree that:</p>
               <ul className="list-disc pl-5 mt-2 space-y-1">
@@ -173,7 +174,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-lg font-bold text-gray-900 mb-2">20. Contact</h2>
-              <p>Questions about these Terms: contact {LEGAL_NAME}, who runs the application, through the administrator who gave you access.</p>
+              <p>Questions about these Terms: contact {LEGAL_NAME}, who runs the application, {CONTACT_EMAIL ? <>at <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a></> : 'through the administrator who gave you access'}.</p>
             </section>
 
           </div>

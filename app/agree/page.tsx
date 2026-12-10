@@ -61,7 +61,7 @@ export default function AgreePage() {
           <p className="text-[12px] text-gray-400 mb-5">
             <Link href="/terms" target="_blank" className="text-blue-400 hover:underline">Terms of Service</Link>
             {' · '}
-            <Link href="/privacy#consumer-health-data" target="_blank" className="text-blue-400 hover:underline">Consumer Health Data Notice</Link>
+            <Link href="/consumer-health-data" target="_blank" className="text-blue-400 hover:underline">Consumer Health Data Notice</Link>
             {' · '}
             <Link href="/privacy" target="_blank" className="text-blue-400 hover:underline">Privacy Policy</Link>
           </p>

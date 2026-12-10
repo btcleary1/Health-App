@@ -194,7 +194,7 @@ export default function RegisterPage() {
               />
               <span className="text-[11px] text-gray-400 leading-relaxed">
                 I consent to Cleary Health collecting and storing the health information I enter or upload, as described in the{' '}
-                <a href="/privacy#consumer-health-data" target="_blank" className="text-blue-400 hover:underline">Consumer Health Data Notice</a>.
+                <a href="/consumer-health-data" target="_blank" className="text-blue-400 hover:underline">Consumer Health Data Notice</a>.
               </span>
             </label>
 

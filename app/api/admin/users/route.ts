@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest } from '@/lib/session';
-import { getAllUsers, deleteUser, updateUserRole } from '@/lib/users';
+import { getAllUsers, updateUserRole } from '@/lib/users';
+import { eraseAccount } from '@/lib/erase-account';
 
 export const runtime = 'nodejs';
 
@@ -39,6 +40,6 @@ export async function DELETE(req: NextRequest) {
   if (userId === session.userId) {
     return NextResponse.json({ error: 'You cannot delete your own account.' }, { status: 400 });
   }
-  await deleteUser(userId);
+  await eraseAccount(userId);
   return NextResponse.json({ success: true });
 }

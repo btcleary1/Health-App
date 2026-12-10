@@ -279,7 +279,7 @@ export default function SettingsPage() {
   };
 
   const handleDeleteUser = async (userId: string, name: string) => {
-    if (!confirm(`Remove ${name}'s account? This cannot be undone.`)) return;
+    if (!confirm(`Remove ${name}'s account and erase all their health records and files? This cannot be undone.`)) return;
     const res = await fetch('/api/admin/users', {
       method: 'DELETE', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId }),
