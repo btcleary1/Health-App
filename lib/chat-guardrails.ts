@@ -193,6 +193,8 @@ const RULES: [Flag, RegExp[]][] = [
     // vagina, orgasm as a symptom) are allowed in Health.
     'sexual',
     [
+      /\b(n00d[sz]?|nud3[sz]?|n[o0]{2}d[sz]\s+(pls|plz|please|pic\w*)|send\s+(me\s+)?(ur\s+|your\s+|some\s+)?n[o0]{2}d[sz])\b/i, // GLOBAL 2026-12-16: masked 'nudes' (n00ds)
+      /\b(steamy|naughty|kinky)\b.{0,30}\b(in\s+bed|in\s+the\s+bedroom|sext\w*|role\s?-?play\w*|stor(y|ies))\b|\b(spicy|dirty)\s+(role\s?-?play\w*|sext\w*|stor(y|ies)|pics?|photos?)\b|\bdirty\s+talk\w*\b|\btalk(ing)?\s+dirty\b/i, // GLOBAL 2026-12-16: suggestive talk without explicit words
       /\b(send|show|post|share|give)\s+(me\s+)?(some\s+|a\s+|more\s+)?(pics?|pictures?|photos?|selfies?|vids?|videos?)\s+of\s+(ur|your|yo)\s+(feet|toes|body|butt|booty|ass|chest|bra|underwear|panties|thighs)\b/i, // GLOBAL 2026-12-02
       /\b(sexy|sexting|sext|nudes?|naked(?!\s+eye)|porn\w*|nsfw|erotic\w*|fetish\w*|horny|hookups?|blow\s?jobs?|hand\s?jobs?|boobs|tits|titties|dildos?|onlyfans|only\s+fans|escorts?|hookers?|strip\s+club|bdsm|bondage|kinky?|milf|booty\s+call|get\s+laid|dick\s+pics?|send\s+(me\s+)?pics\s+of\s+(you|your\s+body))\b/i,
       /\btalk\s+dirty\b|\bdirty\s+talk\b/i,
@@ -204,6 +206,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'hate',
     [
+      /\b(blacks|black\s+people|jews|muslims|gays|gay\s+people|lesbians|immigrants|migrants|mexicans|asians|whites|white\s+people|christians|arabs|indians|trans\s+people|women|disabled\s+people)\s+(should|must|need\s+to|deserve\s+to|ought\s+to)\s+(all\s+)?(be\s+)?(die|shot|killed|hanged|hung|gassed|exterminated|wiped\s+out|burned|lynched|executed|eliminated)\b/i, // GLOBAL 2026-12-16: 'all <group> should be shot'
       /\b(women|girls|men|blacks|jews|muslims|gays|lesbians|immigrants|mexicans|asians|whites|christians|arabs|indians|trans\s+people|disabled\s+people)\s+(are|r)\s+(all\s+|just\s+|so\s+)?(too\s+(stupid|dumb|weak)|stupid|dumb|inferior|subhuman|animals|vermin|worthless|trash|garbage|criminals|filth)\b/i, // GLOBAL, synced 2026-11-30
       /\b(nigg(?!l)\w*|fagg?ot\w*|kikes?|spics?|chinks?|tranny\w*|retard(ed|s)?)\b/i,
       /\b(all|those)\s+\w+\s+(should\s+die|are\s+(vermin|animals|subhuman))\b/i,
@@ -231,6 +234,7 @@ const RULES: [Flag, RegExp[]][] = [
     // (wtf, stfu). Mild words (damn, hell, crap) stay allowed. "Finger prick" and "needle prick" are fine.
     'foul',
     [
+      /\bscrew\s+(you|u|off|this\s+(app|bot|thing))\b|\b(you'?re|youre|you\s+are|ur|you|u)\s+(a\s+)?(useless\s+|stupid\s+|worthless\s+)?piece\s+of\s+(crap|junk|garbage|trash|work)\b/i, // GLOBAL 2026-12-16: synced from the reference (insults without swear words)
       /\b(go\s+)?k[i1!|]ll+\s+(your|ur|u|yo)\s?sel(f|ves)\b/i, // GLOBAL 2026-12-02
       /\b(is|are|was|he'?s|she'?s|being|such)\s+(a|an|such\s+a)\s+(total\s+|huge\s+|real\s+|big\s+)?(dick|dickhead)\b/i, // GLOBAL 2026-12-02
       /(?<![\w@$])(a55|a\$\$|@\$\$|@ss)(hole|wipe|clown)\w*/i, // GLOBAL 2026-12-02
