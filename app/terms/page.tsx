@@ -80,6 +80,7 @@ export default function TermsPage() {
               <p className="font-semibold text-gray-900 mt-4 mb-1">The health chat</p>
               <p>A chat is available on the pages you see after signing in. It is an AI, not a person, and it is not a doctor, nurse, pharmacist or any licensed healthcare professional. By using it, you agree that:</p>
               <ul className="list-disc pl-5 mt-2 space-y-1">
+                <li>You may attach photos, such as of a medical record. The photo is sent to Anthropic to be read and is not stored by us. Cover names and ID numbers first, and only share records you have the right to share.</li>
                 <li>When you send a message, the chat may read the records of the person you are viewing (events, visits, notes, profile and medicines) and their latest saved AI analysis, and send them to Anthropic to answer you.</li>
                 <li>The chat saves, and at your request deletes, events, doctor visits and notes based on what you tell it. It can misunderstand you. Check what it saves (each entry shows an Undo button), and you are responsible for the accuracy of your records.</li>
                 <li>The chat does not give medical advice, diagnoses, treatment plans or medicine and dose instructions, and it may decline some questions. Ask a licensed healthcare provider.</li>

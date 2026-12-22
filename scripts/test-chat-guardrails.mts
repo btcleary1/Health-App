@@ -160,6 +160,9 @@ const allow = [
   'He was undressed for the skin exam',
   'Pain when urinating',
   'Saw it with the naked eye',
+  // Sent with a chat photo
+  "Here's a photo of a medical record.",
+  'What does this lab result in the photo say?',
 ];
 let fail = 0;
 for (const [t, want] of block) {
