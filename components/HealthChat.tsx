@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { MessageCircle, X, Plus, ArrowUp, Loader2 } from 'lucide-react';
+import { MessageCircle, X, Plus, ArrowUp, Loader2, ImagePlus } from 'lucide-react';
 import { usePersonContext } from '@/lib/PersonContext';
+import { MAX_PHOTO_CHARS, PHOTO_ONLY_TEXT, type ChatPhoto } from '@/lib/chat-photo';
 
 // The Cleary Health chat, on every signed-in page. It can log events, visits and notes, read this
 // person's records and explain the latest Deep Medical Analysis. Chats live only in this tab's memory.
@@ -11,7 +12,7 @@ import { usePersonContext } from '@/lib/PersonContext';
 
 type LoggedItem = { kind: 'event' | 'visit' | 'note'; id: string; date: string; title: string; detail: string };
 type Action = { type: 'logged'; items: LoggedItem[] } | { type: 'removed'; items: LoggedItem[] } | { type: 'navigate'; path: string; title: string };
-type Msg = { id: string; role: 'user' | 'assistant'; content: string; actions?: Action[]; undone?: boolean; error?: boolean };
+type Msg = { id: string; role: 'user' | 'assistant'; content: string; actions?: Action[]; undone?: boolean; error?: boolean; photo?: ChatPhoto };
 
 const HIDDEN = ['/login', '/register', '/forgot-password', '/reset-password', '/agree', '/terms', '/privacy', '/consumer-health-data', '/setup'];
 const DISCLAIMER = 'AI, not a person. Not medical advice. In an emergency, call 911.';
@@ -21,6 +22,30 @@ const localToday = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
+const photoSrc = (p: ChatPhoto) => `data:${p.mediaType};base64,${p.data}`;
+
+// Redraws the picture as a smaller JPEG, which also drops location and other camera data.
+async function shrinkPhoto(file: File): Promise<ChatPhoto> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const scale = Math.min(1, 1568 / Math.max(img.width, img.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    const g = canvas.getContext('2d')!;
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const data = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+    if (!data || data.length > MAX_PHOTO_CHARS) throw new Error('too big');
+    return { mediaType: 'image/jpeg', data };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 const KIND: Record<LoggedItem['kind'], string> = { event: 'Event', visit: 'Visit', note: 'Note' };
 
 export function openHealthChat(prompt?: string) {
@@ -36,6 +61,9 @@ export default function HealthChat() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
+  const [photo, setPhoto] = useState<ChatPhoto | null>(null);
+  const [photoError, setPhotoError] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const hidden = HIDDEN.some((p) => pathname === p || pathname.startsWith(p + '/'));
@@ -46,7 +74,11 @@ export default function HealthChat() {
   }, [hidden, pathname]);
 
   // A new conversation for each person: records never mix.
-  useEffect(() => setMsgs([]), [activeId]);
+  useEffect(() => {
+    setMsgs([]);
+    setPhoto(null);
+    setPhotoError('');
+  }, [activeId]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -62,18 +94,23 @@ export default function HealthChat() {
 
   const send = useCallback(
     async (text: string) => {
-      const t = text.trim();
+      const t = text.trim() || (photo ? PHOTO_ONLY_TEXT : '');
       if (!t || busy) return;
-      const mine: Msg = { id: rid(), role: 'user', content: t };
+      const mine: Msg = { id: rid(), role: 'user', content: t, photo: photo ?? undefined };
       const convo = [...msgs.filter((m) => !m.error), mine];
       setMsgs((m) => [...m, mine]);
       setInput('');
+      setPhoto(null);
+      setPhotoError('');
       setBusy(true);
       try {
         const res = await fetch('/api/health-chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ personId: activeId, today: localToday(), messages: convo.map(({ role, content }) => ({ role, content })) }),
+          body: JSON.stringify({ personId: activeId, today: localToday(), messages: (() => {
+            const last = convo.map((m) => !!m.photo).lastIndexOf(true); // only the latest photo goes back up
+            return convo.map(({ role, content, photo: p }, i) => ({ role, content, photo: i === last ? p : undefined }));
+          })() }),
         });
         const d = (await res.json().catch(() => ({}))) as { reply?: string; actions?: Action[]; error?: string };
         if (!res.ok || !d.reply) throw new Error(d.error || "The chat didn't answer.");
@@ -91,7 +128,7 @@ export default function HealthChat() {
         setBusy(false);
       }
     },
-    [busy, msgs, activeId, router]
+    [busy, msgs, activeId, router, photo]
   );
 
   useEffect(() => {
@@ -148,7 +185,11 @@ export default function HealthChat() {
                 <div className="font-semibold leading-tight">Health chat</div>
                 <div className="text-xs text-gray-400 truncate">AI, not a person{who ? ` · About ${who}` : ''}</div>
               </div>
-              <button type="button" className="w-11 h-11 grid place-items-center rounded-lg text-gray-300 hover:bg-white/5" onClick={() => setMsgs([])} aria-label="New chat" title="New chat">
+              <button type="button" className="w-11 h-11 grid place-items-center rounded-lg text-gray-300 hover:bg-white/5" onClick={() => {
+                setMsgs([]);
+                setPhoto(null);
+                setPhotoError('');
+              }} aria-label="New chat" title="New chat">
                 <Plus className="w-5 h-5" />
               </button>
               <button type="button" className="w-11 h-11 grid place-items-center rounded-lg text-gray-300 hover:bg-white/5" onClick={() => setOpen(false)} aria-label="Close chat" title="Close">
@@ -178,7 +219,10 @@ export default function HealthChat() {
                   </div>
                 </div>
               )}
-              {msgs.map((m) => (m.role === 'user' ? <div key={m.id} className="ml-10 rounded-2xl px-4 py-2.5 text-sm" style={{ background: '#1D2A44', border: '1px solid #2B4170' }}>{m.content}</div> : <Bubble key={m.id} m={m} onUndo={undo} />))}
+              {msgs.map((m) => (m.role === 'user' ? <div key={m.id} className="ml-10 rounded-2xl px-4 py-2.5 text-sm" style={{ background: '#1D2A44', border: '1px solid #2B4170' }}>
+                {m.photo && <img src={photoSrc(m.photo)} alt="Attached photo" className="rounded-lg mb-2 max-h-48" />}
+                {m.content}
+              </div> : <Bubble key={m.id} m={m} onUndo={undo} />))}
               {busy && (
                 <div className="flex items-center gap-2 text-sm text-gray-400">
                   <Loader2 className="w-4 h-4 animate-spin" /> Thinking…
@@ -194,7 +238,37 @@ export default function HealthChat() {
                 send(input);
               }}
             >
+              {photo && (
+                <div className="flex items-start gap-2 mb-2">
+                  <img src={photoSrc(photo)} alt="Photo to send" className="h-16 rounded-lg" />
+                  <p className="flex-1 text-xs text-gray-400">Sent to the AI to read. Cover names and ID numbers first.</p>
+                  <button type="button" onClick={() => setPhoto(null)} aria-label="Remove photo" className="w-11 h-11 grid place-items-center rounded-lg text-gray-300 hover:bg-white/5">
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              )}
+              {photoError && <p className="text-xs text-red-300 mb-2" role="alert">{photoError}</p>}
               <div className="flex gap-2 items-end">
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    if (!file) return;
+                    setPhotoError('');
+                    try {
+                      setPhoto(await shrinkPhoto(file));
+                    } catch {
+                      setPhotoError("That image couldn't be added. Try another one.");
+                    }
+                  }}
+                />
+                <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} aria-label="Add image" title="Add image" className="w-12 h-12 shrink-0 rounded-xl grid place-items-center text-gray-300 disabled:opacity-40" style={{ background: '#1E2024', border: '1px solid #3A3E45' }}>
+                  <ImagePlus className="w-5 h-5" />
+                </button>
                 <textarea
                   ref={inputRef}
                   rows={1}
@@ -212,7 +286,7 @@ export default function HealthChat() {
                   className="flex-1 resize-none rounded-xl px-3 py-3 text-base text-gray-100 placeholder-gray-500 outline-none focus:border-blue-500"
                   style={{ background: '#1E2024', border: '1px solid #3A3E45', minHeight: 48, maxHeight: 140 }}
                 />
-                <button type="submit" disabled={!input.trim() || busy} aria-label="Send" className="w-12 h-12 rounded-xl grid place-items-center text-white disabled:opacity-40" style={{ background: '#2563EB' }}>
+                <button type="submit" disabled={(!input.trim() && !photo) || busy} aria-label="Send" className="w-12 h-12 rounded-xl grid place-items-center text-white disabled:opacity-40" style={{ background: '#2563EB' }}>
                   <ArrowUp className="w-5 h-5" />
                 </button>
               </div>

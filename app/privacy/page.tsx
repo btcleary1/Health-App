@@ -38,7 +38,7 @@ export default function PrivacyPage() {
                 <li>Doctor visit notes and care team information</li>
                 <li>Medication records and dosage information</li>
                 <li>Questions and focus areas submitted for AI analysis, and the latest AI analysis for each person you track (saved so the chat can answer questions about it)</li>
-                <li>Chat messages: sent to the AI to answer you and not saved by us. We keep only a count of messages the chat declined, by type (no message text and no names). Entries the chat saves at your request are stored like the ones you enter yourself.</li>
+                <li>Chat messages and any photos you attach to them: sent to the AI to answer you and not saved by us (a photo is sent again with follow-up messages in the same chat). We keep only a count of messages the chat declined, by type (no message text and no names). Entries the chat saves at your request are stored like the ones you enter yourself.</li>
                 <li>Account details: your name, email address, a scrambled (hashed) password, and a passkey public key if you turn on Face ID or fingerprint sign-in</li>
                 <li>Security records: sign-in times, network (IP) addresses, and when you agreed to the Terms and gave health data consent</li>
               </ul>
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
                 <li>Medication list with dosages</li>
                 <li>Health event history, visits and notes</li>
                 <li>Care team information</li>
-                <li>Uploaded files you include in the analysis, their latest saved AI analysis, and your chat messages</li>
+                <li>Uploaded files you include in the analysis, their latest saved AI analysis, your chat messages, and photos you attach in the chat</li>
               </ul>
               <p>Anthropic processes this data to generate responses. You choose each time whether to run an analysis or send a chat message. One thing happens on its own: when you save a longer note (five words or more) in your records, events, visits, profile or an upload, that text is sent to Anthropic for a quick automatic check that it is about health. Review Anthropic&apos;s privacy policy at <span className="text-blue-600">anthropic.com/privacy</span>.</p>
             </section>

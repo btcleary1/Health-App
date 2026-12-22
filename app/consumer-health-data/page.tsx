@@ -30,7 +30,7 @@ export default function ConsumerHealthDataPage() {
             </section>
             <section>
               <h2 className="text-lg font-bold text-gray-900 mb-2">Why we use it</h2>
-              <p>Only to store and show it to you, prepare the doctor briefings and AI research summaries you ask for, answer your chat messages, check that longer text you save is about health, and keep your account secure.</p>
+              <p>Only to store and show it to you, prepare the doctor briefings and AI research summaries you ask for, answer your chat messages and read photos you attach to them, check that longer text you save is about health, and keep your account secure.</p>
             </section>
             <section>
               <h2 className="text-lg font-bold text-gray-900 mb-2">Who gets it</h2>
