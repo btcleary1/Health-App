@@ -55,6 +55,7 @@ export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
   try {
     await checkRateLimit(ip, 10, 'ai-analysis');
+    await recordFailure(ip, 10, 'ai-analysis'); // counts every analysis, not just failed ones
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Too many requests.';
     return new Response(JSON.stringify({ error: msg }), { status: 429, headers: { 'Content-Type': 'application/json' } });
@@ -201,8 +202,7 @@ IMPORTANT: For appointment prep only — not medical diagnosis. All findings are
     return new Response(JSON.stringify({ analysis, model: message.model }), {
       headers: { 'Content-Type': 'application/json' },
     });
-  } catch (err: any) {
-    await recordFailure(ip, 10, 'ai-analysis');
+  } catch {
     return new Response(JSON.stringify({ error: 'Analysis failed. Please try again.' }), {
       status: 500, headers: { 'Content-Type': 'application/json' },
     });
