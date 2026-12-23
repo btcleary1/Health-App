@@ -40,6 +40,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `Password requirements not met: ${errors.join(', ')}.` }, { status: 400 });
     }
 
+    // Every sign-up counts, not just failed ones, so bots can't mass-create accounts from one network.
+    await recordFailure(ip, 5, 'register');
+
     // First registered user becomes admin automatically
     const count = await userCount();
     const role = count === 0 ? 'admin' : 'user';
@@ -67,7 +70,6 @@ export async function POST(req: NextRequest) {
     if (msg.startsWith('Too many')) {
       return NextResponse.json({ error: msg }, { status: 429 });
     }
-    await recordFailure(ip, 5, 'register');
     return NextResponse.json({ error: msg }, { status: 400 });
   }
 }

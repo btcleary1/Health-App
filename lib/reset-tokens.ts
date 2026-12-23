@@ -3,11 +3,13 @@ import { createHash, timingSafeEqual, randomInt } from 'crypto';
 
 const PREFIX = 'health-app/reset-tokens/';
 const TTL_MS = 15 * 60 * 1000;
+const MAX_TRIES = 5; // wrong guesses allowed per code, from any network (Cleary suite baseline)
 
 interface ResetToken {
   email: string;
   codeHash: string; // SHA-256 of the 6-digit code — not stored in plaintext
   expiresAt: number;
+  attempts?: number; // wrong guesses so far
 }
 
 function hashCode(code: string): string {
@@ -32,12 +34,16 @@ export async function verifyResetCode(email: string, code: string): Promise<bool
   const record = await r2Get<ResetToken>(path);
   if (!record) return false;
   if (Date.now() > record.expiresAt) return false;
+  const attempts = record.attempts ?? 0;
+  if (attempts >= MAX_TRIES) return false;
 
   // Constant-time comparison to prevent timing oracle
   const expected = Buffer.from(record.codeHash, 'hex');
   const provided = Buffer.from(hashCode(code), 'hex');
-  if (expected.length !== provided.length) return false;
-  if (!timingSafeEqual(expected, provided)) return false;
+  if (expected.length !== provided.length || !timingSafeEqual(expected, provided)) {
+    await r2Put(path, JSON.stringify({ ...record, attempts: attempts + 1 }));
+    return false;
+  }
 
   await r2Del(path);
   return true;
