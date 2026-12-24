@@ -16,6 +16,7 @@ export default function RegisterPage() {
   const [agreed, setAgreed] = useState(false);
   const [healthConsent, setHealthConsent] = useState(false);
   const [error, setError] = useState('');
+  const [waiting, setWaiting] = useState(false);
   const [humanToken, setHuman] = useState('');
   const human = useRef<HumanCheckHandle>(null);
   const [loading, setLoading] = useState(false);
@@ -51,13 +52,25 @@ export default function RegisterPage() {
     });
     const data = await res.json();
     human.current?.reset();
-    if (res.ok) {
+    if (res.ok && data.pending) {
+      setWaiting(true);
+    } else if (res.ok) {
       window.location.href = '/dashboard';
     } else {
       setError(data.error || 'Registration failed. Please try again.');
     }
     setLoading(false);
   };
+
+  if (waiting) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center" style={{ background: '#0B1120' }}>
+        <h1 className="text-xl font-bold text-white mb-3">Account created</h1>
+        <p className="text-sm text-gray-300 max-w-sm">Your account is waiting for approval. You can log in once the owner approves it.</p>
+        <a href="/login" className="mt-6 text-sm underline text-blue-300">Back to log in</a>
+      </div>
+    );
+  }
 
   const canSubmit = agreed && healthConsent && password === confirmPassword && allChecksPassed && !loading;
 

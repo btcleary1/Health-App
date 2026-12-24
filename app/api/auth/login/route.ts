@@ -1,6 +1,6 @@
 import { HUMAN_CHECK_FAILED, isBotTrap, verifyHuman } from '@/lib/turnstile';
 import { NextRequest, NextResponse } from 'next/server';
-import { getUserByEmail, verifyPassword, hashPassword, isBcryptHash, recordLogin } from '@/lib/users';
+import { getUserByEmail, verifyPassword, hashPassword, isBcryptHash, recordLogin, isPending, WAITING_MESSAGE } from '@/lib/users';
 import { setSessionCookie } from '@/lib/session';
 import { agreedVersion, recordAgreement } from '@/lib/agreements';
 import { checkRateLimit, recordFailure, clearFailures } from '@/lib/rate-limit';
@@ -34,6 +34,10 @@ export async function POST(req: NextRequest) {
       if (email) await recordFailure(String(email).trim().toLowerCase(), 10, 'login_acct');
       logAudit({ timestamp: new Date().toISOString(), userId: user?.userId ?? 'unknown', email: email ?? 'unknown', action: 'login_failure', ip });
       return NextResponse.json({ error: 'Incorrect email or password.' }, { status: 401 });
+    }
+
+    if (isPending(user)) {
+      return NextResponse.json({ error: WAITING_MESSAGE }, { status: 403 });
     }
 
     // Silently upgrade legacy SHA-256 hash to bcrypt on successful login

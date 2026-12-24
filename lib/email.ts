@@ -90,3 +90,15 @@ export async function sendWelcomeEmail(toAddress: string, name: string): Promise
 </html>`,
   });
 }
+
+/** Tell the admins someone is waiting to be approved. */
+export async function sendSignupNotice(adminEmails: string[], name: string, email: string): Promise<void> {
+  if (!adminEmails.length) return;
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  await resend.emails.send({
+    from: 'Cleary Health <onboarding@resend.dev>',
+    to: adminEmails,
+    subject: 'New Cleary Health sign-up waiting for approval',
+    html: `<p>${escapeHtml(name)} (${escapeHtml(email)}) signed up. Approve or remove them in Settings under User Management: <a href="${APP_URL}/settings">open Settings</a>.</p>`,
+  });
+}

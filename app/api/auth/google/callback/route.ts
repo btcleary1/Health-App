@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getUserByEmail, createUser, userCount, markGoogleAuth, recordLogin } from '@/lib/users';
+import { getUserByEmail, createUser, userCount, markGoogleAuth, recordLogin, isPending } from '@/lib/users';
 import { setSessionCookie } from '@/lib/session';
 import { logAudit, getClientIp } from '@/lib/audit';
 import { agreedVersion } from '@/lib/agreements';
+import { notifyAdmins } from '@/lib/signup-notice';
 
 export const runtime = 'nodejs';
 
@@ -68,11 +69,13 @@ export async function GET(req: NextRequest) {
       const placeholderPassword = randomBytes(32).toString('hex');
       user = await createUser(googleUser.email, googleUser.name || googleUser.email.split('@')[0], placeholderPassword, role);
       logAudit({ timestamp: new Date().toISOString(), userId: user.userId, email: user.email, action: 'register', ip, details: 'google_oauth' });
+      if (isPending(user)) await notifyAdmins(user.name, user.email);
     } else {
       logAudit({ timestamp: new Date().toISOString(), userId: user.userId, email: user.email, action: 'login_success', ip, details: 'google_oauth' });
     }
 
     await markGoogleAuth(user.userId);
+    if (isPending(user)) return NextResponse.redirect(`${APP_URL}/login?error=pending_approval`);
     await recordLogin(user.userId);
 
     // Google sign-ups and returning users who haven't agreed to the current Terms (and given
