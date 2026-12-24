@@ -13,6 +13,7 @@ interface User {
   name: string;
   passwordHash: string;
   role: 'admin' | 'user';
+  status?: 'pending' | 'approved'; // missing = approved (accounts from before approval existed)
   createdAt: string;
   lastLoginAt?: string;
   googleAuth?: boolean;
@@ -99,6 +100,7 @@ export async function createUser(
     name: name.trim(),
     passwordHash,
     role,
+    ...(role === 'user' ? { status: 'pending' as const } : {}),
     createdAt: new Date().toISOString(),
   };
 
@@ -142,4 +144,17 @@ export async function recordLogin(userId: string, upgradedHash?: string): Promis
 export async function userCount(): Promise<number> {
   const index = await readIndex();
   return index.length;
+}
+
+export const WAITING_MESSAGE = 'Your account is waiting for approval. You can log in once the owner approves it.';
+
+export function isPending(user: { status?: string }): boolean {
+  return user.status === 'pending';
+}
+
+export async function approveUser(userId: string): Promise<boolean> {
+  const user = await getUserById(userId);
+  if (!user || !isPending(user)) return false;
+  await r2Put(`${PREFIX}${userId}.json`, JSON.stringify({ ...user, status: 'approved' }));
+  return true;
 }

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAuthenticationResponse } from '@simplewebauthn/server';
 import { findCredentialForLogin, updateCredentialCounter } from '@/lib/webauthn-store';
-import { getUserById, recordLogin } from '@/lib/users';
+import { getUserById, recordLogin, isPending, WAITING_MESSAGE } from '@/lib/users';
 import { setSessionCookie } from '@/lib/session';
 import { agreedVersion } from '@/lib/agreements';
 
@@ -64,6 +64,10 @@ export async function POST(req: NextRequest) {
     const user = await getUserById(stored.userId);
     if (!user) {
       return NextResponse.json({ error: 'User account not found.' }, { status: 400 });
+    }
+
+    if (isPending(user)) {
+      return NextResponse.json({ error: WAITING_MESSAGE }, { status: 403 });
     }
 
     await recordLogin(user.userId);

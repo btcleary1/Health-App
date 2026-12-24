@@ -1,11 +1,11 @@
 import { HUMAN_CHECK_FAILED, isBotTrap, verifyHuman } from '@/lib/turnstile';
 import { NextRequest, NextResponse } from 'next/server';
-import { createUser, userCount, recordLogin } from '@/lib/users';
+import { createUser, userCount, recordLogin, isPending } from '@/lib/users';
 import { validatePassword } from '@/lib/password-rules';
 import { setSessionCookie } from '@/lib/session';
 import { checkRateLimit, recordFailure } from '@/lib/rate-limit';
 import { logAudit, getClientIp } from '@/lib/audit';
-import { sendWelcomeEmail } from '@/lib/email';
+import { notifyAdmins } from '@/lib/signup-notice';
 import { agreedVersion, recordAgreement } from '@/lib/agreements';
 import { screenSaved } from '@/lib/saved-text';
 
@@ -50,11 +50,14 @@ export async function POST(req: NextRequest) {
     const user = await createUser(email, name, password, role);
     logAudit({ timestamp: new Date().toISOString(), userId: user.userId, email: user.email, action: 'register', ip });
     await recordAgreement(user.userId, ip, { healthConsent: true }).catch(() => {});
+
+    // New accounts wait for the owner's approval: no session until then.
+    if (isPending(user)) {
+      await notifyAdmins(user.name, user.email);
+      return NextResponse.json({ success: true, pending: true, name: user.name });
+    }
+
     const tv = await agreedVersion(user.userId);
-
-    // Send welcome email — fire and forget, don't block registration
-    sendWelcomeEmail(email, name).catch(() => {});
-
     await recordLogin(user.userId);
     const res = NextResponse.json({ success: true, name: user.name });
     setSessionCookie(res, {

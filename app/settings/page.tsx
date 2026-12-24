@@ -40,7 +40,7 @@ export default function SettingsPage() {
   // Admin
   const [currentUser, setCurrentUser] = useState<{ role: string; userId: string } | null>(null);
   const [isGoogleAuth, setIsGoogleAuth] = useState(false);
-  const [users, setUsers] = useState<{ userId: string; email: string; name: string; role: string; createdAt: string }[]>([]);
+  const [users, setUsers] = useState<{ userId: string; email: string; name: string; role: string; createdAt: string; status?: string }[]>([]);
   const [usersLoading, setUsersLoading] = useState(false);
   const [deleteMessage, setDeleteMessage] = useState('');
   const [resetResult, setResetResult] = useState<{ userId: string; email: string } | null>(null);
@@ -276,6 +276,14 @@ export default function SettingsPage() {
     });
     setUsers(prev => prev.map(u => u.userId === userId ? { ...u, role: newRole } : u));
     setRoleLoading(null);
+  };
+
+  const handleApproveUser = async (userId: string) => {
+    const res = await fetch('/api/admin/users', {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId, approve: true }),
+    });
+    if (res.ok) setUsers(prev => prev.map(u => u.userId === userId ? { ...u, status: 'approved' } : u));
   };
 
   const handleDeleteUser = async (userId: string, name: string) => {
@@ -689,11 +697,17 @@ export default function SettingsPage() {
                             <div className="flex items-center gap-2">
                               <span className="text-sm font-medium text-gray-900 truncate">{u.name}</span>
                               {u.role === 'admin' && <span className="text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-medium">Admin</span>}
+                              {u.status === 'pending' && <span className="text-xs bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-medium">Waiting</span>}
                             </div>
                             <div className="text-xs text-gray-400 truncate">{u.email}</div>
                           </div>
                           {u.userId !== currentUser.userId && (
                             <div className="flex items-center gap-1 shrink-0">
+                              {u.status === 'pending' && (
+                                <button onClick={() => handleApproveUser(u.userId)} className="px-2 py-1 rounded-lg text-xs font-medium bg-blue-600 text-white hover:bg-blue-700">
+                                  Approve
+                                </button>
+                              )}
                               <button
                                 onClick={() => handleToggleRole(u.userId, u.role, u.name)}
                                 disabled={roleLoading === u.userId}

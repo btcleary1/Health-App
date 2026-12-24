@@ -29,6 +29,7 @@ export default function LoginPage() {
   useEffect(() => setBio(unlockName()), []);
 
   const GOOGLE_ERRORS: Record<string, string> = {
+    pending_approval: 'Your account is waiting for approval. You can log in once the owner approves it.',
     google_cancelled: 'Google sign-in was cancelled.',
     google_state_mismatch: 'Security check failed — please try again.',
     google_failed: 'Google sign-in failed. Try again or use email/password.',
