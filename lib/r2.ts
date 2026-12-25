@@ -55,6 +55,37 @@ export async function r2GetStrict<T>(key: string): Promise<T | null> {
   }
 }
 
+// For counters: r2GetTagged returns the value and its ETag, and r2PutIfTag writes only if the file is still at
+// that ETag (or still missing, when the tag is null). It returns false when someone else wrote first.
+export async function r2GetTagged<T>(key: string): Promise<{ value: T | null; tag: string | null }> {
+  try {
+    const res = await r2.send(new GetObjectCommand({ Bucket: BUCKET, Key: key }));
+    const text = await res.Body?.transformToString();
+    return { value: text ? (JSON.parse(text) as T) : null, tag: res.ETag ?? null };
+  } catch (err: unknown) {
+    if ((err as { name?: string }).name === 'NoSuchKey') return { value: null, tag: null };
+    throw err;
+  }
+}
+
+export async function r2PutIfTag(key: string, value: unknown, tag: string | null): Promise<boolean> {
+  try {
+    await r2.send(new PutObjectCommand({
+      Bucket: BUCKET,
+      Key: key,
+      Body: JSON.stringify(value),
+      ContentType: 'application/json',
+      ...(tag ? { IfMatch: tag } : { IfNoneMatch: '*' }),
+    }));
+    return true;
+  } catch (err: unknown) {
+    const e = err as { name?: string; $metadata?: { httpStatusCode?: number } };
+    const code = e.$metadata?.httpStatusCode;
+    if (code === 412 || code === 409 || e.name === 'PreconditionFailed') return false;
+    throw err;
+  }
+}
+
 export async function r2Del(keys: string | string[]): Promise<void> {
   const arr = Array.isArray(keys) ? keys : [keys];
   if (arr.length === 0) return;

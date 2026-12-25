@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createUser, userCount, recordLogin, isPending } from '@/lib/users';
 import { validatePassword } from '@/lib/password-rules';
 import { setSessionCookie } from '@/lib/session';
-import { checkRateLimit, recordFailure } from '@/lib/rate-limit';
+import { countAttempt } from '@/lib/rate-limit';
 import { logAudit, getClientIp } from '@/lib/audit';
 import { notifyAdmins } from '@/lib/signup-notice';
 import { agreedVersion, recordAgreement } from '@/lib/agreements';
@@ -15,8 +15,6 @@ export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
 
   try {
-    await checkRateLimit(ip, 5, 'register');
-
     const { email, name, password, agreed, healthConsent, turnstile, website } = await req.json();
     if (agreed !== true) return NextResponse.json({ error: 'Agree to the Terms of Service and Privacy Policy to create an account.' }, { status: 400 });
     if (healthConsent !== true) return NextResponse.json({ error: 'Check the health data consent box to create an account.' }, { status: 400 });
@@ -41,7 +39,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Every sign-up counts, not just failed ones, so bots can't mass-create accounts from one network.
-    await recordFailure(ip, 5, 'register');
+    await countAttempt(ip, 5, 'register');
 
     // First registered user becomes admin automatically
     const count = await userCount();
