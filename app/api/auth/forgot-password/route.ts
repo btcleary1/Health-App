@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { getUserByEmail } from '@/lib/users';
 import { createResetCode } from '@/lib/reset-tokens';
-import { checkRateLimit, recordFailure } from '@/lib/rate-limit';
+import { countAttempt } from '@/lib/rate-limit';
 import { getClientIp } from '@/lib/audit';
 
 export const runtime = 'nodejs';
@@ -11,14 +11,13 @@ export const runtime = 'nodejs';
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
   try {
-    await checkRateLimit(ip, 5, 'forgot-password');
     const { email, turnstile, website } = await req.json();
     if (isBotTrap(website)) return NextResponse.json({ success: true });
     if (!(await verifyHuman(turnstile, ip))) return NextResponse.json({ error: HUMAN_CHECK_FAILED }, { status: 400 });
     if (!email) return NextResponse.json({ error: 'Email is required.' }, { status: 400 });
 
     // Every request counts, so the limit never shows which emails have accounts.
-    await recordFailure(ip, 5, 'forgot-password');
+    await countAttempt(ip, 5, 'forgot-password');
 
     // Always return success even if email not found (prevents user enumeration)
     const user = await getUserByEmail(email);

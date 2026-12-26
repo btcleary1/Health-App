@@ -3,7 +3,7 @@ import type { MessageParam, Tool, ContentBlock, ToolResultBlockParam } from '@an
 import { randomBytes } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getSessionFromRequest } from '@/lib/session';
-import { checkRateLimit, recordFailure } from '@/lib/rate-limit';
+import { countAttempt } from '@/lib/rate-limit';
 import { parsePhoto, type ChatPhoto } from '@/lib/chat-photo';
 import { r2Get, r2Put } from '@/lib/r2';
 import {
@@ -71,8 +71,7 @@ export async function POST(req: NextRequest) {
   const today = isDay(body?.today) && Math.abs(Date.parse(body!.today!) - Date.parse(serverToday)) <= 86_400_000 ? body!.today! : serverToday;
 
   try {
-    await checkRateLimit(`chat-${session.userId}`, 40, 'health-chat');
-    await recordFailure(`chat-${session.userId}`, 40, 'health-chat'); // counts this message
+    await countAttempt(`chat-${session.userId}`, 40, 'health-chat'); // counts this message
   } catch {
     return NextResponse.json({ reply: "That's a lot of messages at once. Give it a few minutes and try again.", actions: [] });
   }

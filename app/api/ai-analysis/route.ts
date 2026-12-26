@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import type { MessageParam } from '@anthropic-ai/sdk/resources/messages';
 import { NextRequest } from 'next/server';
 import { getSessionFromRequest } from '@/lib/session';
-import { checkRateLimit, recordFailure } from '@/lib/rate-limit';
+import { countAttempt } from '@/lib/rate-limit';
 import { getClientIp } from '@/lib/audit';
 import { r2GetBytes } from '@/lib/r2';
 import { getUploadManifest, ownsPerson, saveLatestAnalysis } from '@/lib/health-data';
@@ -54,8 +54,7 @@ export async function POST(req: NextRequest) {
 
   const ip = getClientIp(req);
   try {
-    await checkRateLimit(ip, 10, 'ai-analysis');
-    await recordFailure(ip, 10, 'ai-analysis'); // counts every analysis, not just failed ones
+    await countAttempt(ip, 10, 'ai-analysis'); // counts every analysis, not just failed ones
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Too many requests.';
     return new Response(JSON.stringify({ error: msg }), { status: 429, headers: { 'Content-Type': 'application/json' } });

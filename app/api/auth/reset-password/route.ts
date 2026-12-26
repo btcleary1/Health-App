@@ -3,14 +3,13 @@ import { getUserByEmail, updatePassword } from '@/lib/users';
 import { verifyResetCode } from '@/lib/reset-tokens';
 import { validatePassword } from '@/lib/password-rules';
 import { logAudit, getClientIp } from '@/lib/audit';
-import { checkRateLimit, recordFailure } from '@/lib/rate-limit';
+import { countAttempt } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
   try {
-    await checkRateLimit(ip, 5, 'reset-password');
     const { email, code, newPassword } = await req.json();
 
     if (!email || !code || !newPassword) {
@@ -22,13 +21,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `Password requirements not met: ${errors.join(', ')}.` }, { status: 400 });
     }
 
+    await countAttempt(ip, 5, 'reset-password');
     const [codeValid, user] = await Promise.all([
       verifyResetCode(email, code),
       getUserByEmail(email),
     ]);
 
     if (!codeValid) {
-      await recordFailure(ip, 5, 'reset-password');
       return NextResponse.json({ error: 'Invalid or expired code. Please request a new one.' }, { status: 400 });
     }
     if (!user) return NextResponse.json({ error: 'User not found.' }, { status: 404 });
