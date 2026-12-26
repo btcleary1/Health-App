@@ -43,6 +43,10 @@ export default function ConsumerHealthDataPage() {
               <p className="mt-2">We may also have to hand over data when the law requires it.</p>
             </section>
             <section>
+              <h2 className="text-lg font-bold text-gray-900 mb-2">What we don&apos;t do</h2>
+              <p>We don&apos;t use advertising trackers, pixels or ad SDKs, and we send no health data to ad companies. We don&apos;t use location to draw a virtual fence around clinics or other health places. If your health data is ever exposed without your permission, we will tell you, and we will tell regulators where the law says we must.</p>
+            </section>
+            <section>
               <h2 className="text-lg font-bold text-gray-900 mb-2">Your consent</h2>
               <p>We ask for your consent, with its own checkbox, before you can enter health data. You can withdraw it at any time by deleting your data or your account.</p>
             </section>
