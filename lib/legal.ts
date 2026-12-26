@@ -4,7 +4,7 @@
 export const TERMS_VERSION = '2026-12-22';
 export const TERMS_UPDATED = 'December 22, 2026';
 // The Privacy Policy's own date. Privacy-only changes update this, not the Terms version.
-export const PRIVACY_UPDATED = 'December 22, 2026';
+export const PRIVACY_UPDATED = 'December 26, 2026';
 export const LEGAL_OWNER = 'Bradley Cleary';
 export const BRAND = 'Cleary Health';
 export const LEGAL_NAME = `${LEGAL_OWNER}, doing business as ${BRAND}`;
