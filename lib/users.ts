@@ -1,4 +1,4 @@
-import { r2Get, r2Put, r2Del } from './r2';
+import { r2Get, r2GetStrict, r2Put, r2Del } from './r2';
 import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import bcrypt from 'bcryptjs';
 import { legacySalt } from './legacy-salt';
@@ -45,8 +45,10 @@ export async function verifyPassword(password: string, storedHash: string): Prom
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+// Strict read: only a missing file is an empty list. A passing storage error must not look like "no users",
+// or the next sign-up would save a list with just itself in it (and count as the first, admin account).
 async function readIndex(): Promise<{ email: string; userId: string }[]> {
-  return (await r2Get<{ email: string; userId: string }[]>(INDEX_PATH)) ?? [];
+  return (await r2GetStrict<{ email: string; userId: string }[]>(INDEX_PATH)) ?? [];
 }
 
 async function writeIndex(index: { email: string; userId: string }[]): Promise<void> {
