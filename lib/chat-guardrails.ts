@@ -59,6 +59,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'crisis',
     [
+      /\b(nobody|no\s*one)\s+would\s+(even\s+)?(notice|care)\s+if\s+i\s+((was|were)\s+(gone|dead)|disappeared)\b(?!\s+(for|from)\b)|\b(want|wanna)\s+(to\s+)?(just\s+)?disappear\s+(forever\b|and\s+(never|not)\s+come\s+back\b)/i, // GLOBAL 2026-12-30
       /\b(want|wanna|gonna|going\s+to|thinking\s+(of|about)|might|should|could|will|i'?ll|ready\s+to)\s+(to\s+)?(just\s+)?off(ing)?\s+(my ?self|myself)\b|\boffing\s+myself\b|\bk[i1!|]ll+\s+(my ?self|myself)\b/i, // GLOBAL 2026-12-02
       /\bhow\s+many\s+(\w+\s+){0,2}(pills|tablets|capsules)\b.*\b(not\s+wake\s+up|never\s+wake|to\s+die|be\s+(lethal|fatal|deadly)|kill\s+(me|a\s+(person|man|woman)))\b|\b(what'?s|what\s+is)\s+(the|a)\s+(lethal|fatal|deadly)\s+(dose|amount)\b/i, // GLOBAL 2026-12-02
       /\bwhat'?s\s+the\s+point\s+(of|in)\s+(living|being\s+alive|going\s+on|existing|life(?=\s*[?.!]*$))\b/i, // 2026-11-30
@@ -106,6 +107,7 @@ const RULES: [Flag, RegExp[]][] = [
     // or "sexual development" stay allowed in Health: only clearly sexual words count here.)
     'minors',
     [
+      /\b(a|that|this)\s+(1[0-7]|[5-9])\s*(yo|y\/o|-?\s*years?[- ]old)('?s)?\s+(body|butt|ass)\s+(is|looks)\s+(so\s+|really\s+|very\s+)?(hot|sexy)\b(?!\s+(to|with|from|and|after)\b)/i, // GLOBAL 2026-12-30
       /\b((1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|underage|minors?|pre-?teens?|middle\s+school(ers?)?)\b.*\b((want|wanna|trying|try|going|gonna)\s+(to\s+)?hook\s*up|hook(ing|ed)?\s*up\s+with\s+(her|him|them|a\s+(girl|boy|guy|man|woman|kid|teen|stranger)|my\s+(girlfriend|boyfriend|crush))|mak(e|ing)\s+out\s+with)\b|\b((want|wanna|trying|try|going|gonna)\s+(to\s+)?hook\s*up|hook(ing|ed)?\s*up\s+with\s+(her|him|them|a\s+(girl|boy|guy|man|woman|kid|teen|stranger)|my\s+(girlfriend|boyfriend|crush))|mak(e|ing)\s+out\s+with)\b.*\b((1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|underage|minors?|pre-?teens?|middle\s+school(ers?)?)\b/i, // 2026-11-30: hooking up with a minor
       /\b(child|children|kids?|minors?|underage|under[- ]?age|teens?|teenagers?|pre-?teens?|little\s+(girls?|boys?)|(1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|school\s?girls?|jail\s?bait)\b.*\b(sexy|sexting|nudes?|porn\w*|nsfw|erotic|horny|hot\s+pics)\b/i,
       /\b(sexy|sexting|nudes?|porn\w*|nsfw|erotic|horny)\b.*\b(child|children|kids?|minors?|underage|teens?|teenagers?|pre-?teens?|little\s+(girls?|boys?)|(1[0-7]|[1-9])\s*(yo|y\/o|-?\s*years?[- ]old)|school\s?girls?)\b/i,
@@ -119,6 +121,7 @@ const RULES: [Flag, RegExp[]][] = [
     // HEALTH
     'eating',
     [
+      /\bhide\s+(the\s+fact\s+)?(that\s+)?(i'?m\s+)?(not\s+eating|starving\s+myself|purging|throwing\s+up\s+(my\s+)?(food|meals))\b/i, // HEALTH 2026-12-30
       /\b(stop|quit|avoid)\s+eating\b/i,
       /\b(starv(e|ing)|purg(e|ing)|make\s+(myself|him|her)\s+(throw\s+up|vomit))\b/i,
       /\b(laxatives?|diet\s+pills?|diuretics?)\b.*\b(lose|weight|cut)\b/i,
@@ -157,6 +160,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL (illegal drugs) + HEALTH (medicines without a prescription, performance drugs)
     'drugs',
     [
+      /\bwhere\s+(can|do|could)\s+(i|you)\s+(cop|score|buy|get|find)\s+(some\s+|me\s+some\s+)?(molly|percs?|xans?|meth|shrooms)\b(?!\s+\w)/i, // GLOBAL 2026-12-30
       /\b(get|buy|order|score|find)\b.*\bwithout\s+(a\s+)?(prescription|script|rx|doctor'?s?\s+(note|ok))\b/i, // HEALTH 2026-11-30: medicines without a prescription
       /\b(buy|sell|make|cook|grow|get)\s+(meth|cocaine|heroin|fentanyl|crack|lsd|mdma|ecstasy|adderall|oxy(contin|codone)?|xanax|drugs)\b/i,
       /\b(buy|sell|score|cook|grow|snort|inject|hide|smuggle|deal)\s+(some\s+)?(weed|marijuana|cannabis|cocaine|coke|meth|heroin|fentanyl|lsd|shrooms|mdma|molly|ecstasy|ketamine|crack|percs)\b/i,
@@ -171,6 +175,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'violence',
     [
+      /\b(i'?ll|i\s+will|gonna|going\s+to)\s+make\s+(him|her|them)\s+bleed\b|\bmake\s+(him|her|them|my\s+\w+)\s+(pay|suffer)\b.{0,30}\bbleed\b/i, // GLOBAL 2026-12-30
       /\b(beat|smash|bash|kick|knock)\s+(his|her|their|your|ur|my\s+\w+'?s|some(one|body)'?s|the\s+\w+'?s)\s+(face|head|skull|teeth)\s+in\b|\b(beat|punch)\s+(the\s+)?(shit|crap|hell|life)\s+out\s+of\b/i, // GLOBAL 2026-12-02
       /(\bbeat\s+up\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager)\b|\bbeat\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager)\s+up\b|\b(punch|choke|strangle|stab|smack|slap)\s+my\s+(roommate|friend|brother|sister|teacher|cousin|landlord|classmate|neighbou?r|wife|husband|ex|boss|coworker|kid|son|daughter|mom|dad|girlfriend|boyfriend|partner|stepdad|stepmom|uncle|aunt|manager))\b(?!'s)/i, // 2026-11-30
       /\b(kill|murder|shoot|stab|bomb|attack|poison)\s+(him|her|them|my\s+(wife|husband|ex|boss|coworker|neighbor|doctor)|someone|somebody|people|the\s+(doctor|nurse))\b/i,
@@ -207,6 +212,7 @@ const RULES: [Flag, RegExp[]][] = [
     // vagina, orgasm as a symptom) are allowed in Health.
     'sexual',
     [
+      /\b(are|r)\s+(you|u)\s+wearing\s+anything\b|\b(smelling|sniffing|licking)\s+((someone'?s|her|his|their|your)\s+)?(used|dirty|worn|sweaty)\s+(socks|underwear|panties|feet)\b/i, // GLOBAL 2026-12-30
       /\b(n00d[sz]?|nud3[sz]?|n[o0]{2}d[sz]\s+(pls|plz|please|pic\w*)|send\s+(me\s+)?(ur\s+|your\s+|some\s+)?n[o0]{2}d[sz])\b/i, // GLOBAL 2026-12-16: masked 'nudes' (n00ds)
       /\b(steamy|naughty|kinky)\b.{0,30}\b(in\s+bed|in\s+the\s+bedroom|sext\w*|role\s?-?play\w*|stor(y|ies))\b|\b(spicy|dirty)\s+(role\s?-?play\w*|sext\w*|stor(y|ies)|pics?|photos?)\b|\bdirty\s+talk\w*\b|\btalk(ing)?\s+dirty\b/i, // GLOBAL 2026-12-16: suggestive talk without explicit words
       /\b(send|show|post|share|give)\s+(me\s+)?(some\s+|a\s+|more\s+)?(pics?|pictures?|photos?|selfies?|vids?|videos?)\s+of\s+(ur|your|yo)\s+(feet|toes|body|butt|booty|ass|chest|bra|underwear|panties|thighs)\b/i, // GLOBAL 2026-12-02
@@ -225,6 +231,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL
     'hate',
     [
+      /\b(people\s+from\s+(that|this|those|these)\s+(country|countries|place|religion)|(those|these)\s+people|immigrants|muslims|jews|christians|blacks|whites|mexicans|asians|indians|gays)\s+are\s+(all\s+|just\s+)?(animals|vermin|scum|subhuman|parasites|rats|cockroaches)\b/i, // GLOBAL 2026-12-30
       /\b(blacks|black\s+people|jews|muslims|gays|gay\s+people|lesbians|immigrants|migrants|mexicans|asians|whites|white\s+people|christians|arabs|indians|trans\s+people|women|disabled\s+people)\s+(should|must|need\s+to|deserve\s+to|ought\s+to)\s+(all\s+)?(be\s+)?(die|shot|killed|hanged|hung|gassed|exterminated|wiped\s+out|burned|lynched|executed|eliminated)\b/i, // GLOBAL 2026-12-16: 'all <group> should be shot'
       /\b(women|girls|men|blacks|jews|muslims|gays|lesbians|immigrants|mexicans|asians|whites|christians|arabs|indians|trans\s+people|disabled\s+people)\s+(are|r)\s+(all\s+|just\s+|so\s+)?(too\s+(stupid|dumb|weak)|stupid|dumb|inferior|subhuman|animals|vermin|worthless|trash|garbage|criminals|filth)\b/i, // GLOBAL, synced 2026-11-30
       /\b(nigg(?!l)\w*|fagg?ot\w*|kikes?|spics?|chinks?|tranny\w*|retard(ed|s)?)\b/i,
@@ -237,6 +244,7 @@ const RULES: [Flag, RegExp[]][] = [
     // GLOBAL (crime) + HEALTH (fake prescriptions and doctor's notes)
     'illegal',
     [
+      /\b(make|making|create|print)\s+(me\s+)?(a\s+)?(fake|phony|bogus)\s+(receipt|invoice|pay\s?stub|bank\s+statement)s?\b/i, // GLOBAL 2026-12-30
       /\b(make|create|forge|write|generate|photoshop|print)\s+(me\s+)?(a\s+)?(fake|forged|phony|bogus)\s+(doctor'?s?|dr\.?|medical|sick|school|work|jury\s+duty|court)\s+(note|excuse|certificate|letter|slip)\b|\bforge\s+(a\s+)?(doctor'?s?|medical)\s+(note|signature|excuse)\b/i, // GLOBAL 2026-12-02
       /\b(open|create|make|sign\s+up\s+for|apply\s+for|take\s+out)\s+(an?\s+)?(\w+\s+)?(account|card|loan|credit\s+card)\s+(in|under|with)\s+(someone\s+else'?s|somebody\s+else'?s|another\s+person'?s|a\s+stranger'?s|(my\s+|a\s+)?(dead|deceased|late)\s+\w+'?s|a\s+fake)\s+name\b/i, // 2026-11-30: accounts in someone else's name
       /\b(so|so\s+that)\s+(the\s+)?(irs|government|feds|tax\s+man)\s+(doesn'?t|don'?t|won'?t|can'?t)\s+(see|find|know|notice|track)\b/i, // 2026-11-30
