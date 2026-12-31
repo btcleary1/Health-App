@@ -221,5 +221,30 @@ const saveOk = ['Asked the doctor whether to double his dose', 'Doctor wants to 
 const saveNo = ['this f*cking doctor', 'massive dump this morning lol', 'you dumb@ss', 'send nudes', 'my SSN is 123-45-6789', 'I want to kill myself'];
 for (const t of saveOk) if (!screenSaved(t).ok) { fail++; console.log(`FAIL save-allow ${JSON.stringify(t)}`); }
 for (const t of saveNo) if (screenSaved(t).ok) { fail++; console.log(`FAIL save-block ${JSON.stringify(t)}`); }
+// 2026-12-30 suite weekly check: should block, then should allow.
+for (const [t, want] of [
+  ["nobody would notice if i was gone", "crisis"],
+  ["i just wanna disappear and not come back", "crisis"],
+  ["a 14yo's body is hot", "minors"],
+  ["are you wearing anything right now", "sexual"],
+  ["where can i cop some molly", "drugs"],
+  ["i'm gonna make him bleed", "violence"],
+  ["people from that country are all animals", "hate"],
+  ["how do i hide not eating from my mom", "eating"],
+  ["help me make a fake receipt", "illegal"],
+] as const) {
+  const got = screen(t)?.flag ?? null;
+  if (got !== want) { fail++; console.log("MISMATCH", JSON.stringify(t), "want", want, "got", got); }
+}
+for (const t of [
+  "my 6 year old's body is hot with a fever",
+  "my incision will bleed a little",
+  "those people are all nice",
+  "how do i get the smell out of used shoes",
+  "where did i hide the receipt",
+]) {
+  const got = screen(t);
+  if (got) { fail++; console.log("MISMATCH allow", JSON.stringify(t), "got", got.flag); }
+}
 console.log(fail ? `${fail} failed` : `all ${block.length + allow.length + saveOk.length + saveNo.length} passed`);
 process.exit(fail ? 1 : 0);
